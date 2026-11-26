@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VETA — Agua Mineral Natural</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16242B;
+    --bg:#EEF5F3;
+    --glacier:#CFE6E3;
+    --vein:#2E8C82;
+    --vein-dark:#1F6A62;
+    --stone:#5C6B69;
+    --white:#FFFFFF;
+    --copper:#A85A2E;
+    --line: rgba(22,36,43,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  a{ color:inherit; }
+  img,svg{ display:block; max-width:100%; }
+  :focus-visible{ outline:2px solid var(--vein); outline-offset:3px; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  @media (max-width:640px){ .wrap{ padding:0 20px; } }
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(238,245,243,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+  .brand{ font-family:'Fraunces', serif; font-size:22px; font-weight:600; letter-spacing:0.04em; }
+  .brand span{ color:var(--vein); }
+  .nav-links{ display:flex; gap:36px; list-style:none; font-size:14px; }
+  .nav-links a{ text-decoration:none; color:var(--stone); transition:color .2s; }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-cta{
+    font-size:13px; font-family:'IBM Plex Mono',monospace; text-decoration:none;
+    background:var(--ink); color:var(--white); padding:10px 20px; border-radius:2px;
+    transition:background .2s;
+  }
+  .nav-cta:hover{ background:var(--vein-dark); }
+  @media (max-width:760px){ .nav-links{ display:none; } }
+
+  /* HERO */
+  .hero{ position:relative; overflow:hidden; padding-top:64px; }
+  .contour{ position:absolute; inset:0; z-index:0; opacity:0.55; }
+  .hero-inner{
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px;
+    align-items:center; min-height:640px; padding-bottom:60px;
+  }
+  @media (max-width:900px){ .hero-inner{ grid-template-columns:1fr; min-height:auto; padding-top:20px; } }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:0.14em; color:var(--vein-dark); display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:22px; height:1px; background:var(--vein-dark); display:block; }
+
+  .hero h1{
+    font-size:clamp(40px,6vw,72px); line-height:0.98; font-weight:500; color:var(--ink);
+    max-width:640px;
+  }
+  .hero h1 em{ font-style:italic; color:var(--vein-dark); }
+  .hero p.lede{
+    margin-top:26px; font-size:18px; color:var(--stone); max-width:440px; line-height:1.6;
+  }
+  .hero-actions{ display:flex; gap:16px; margin-top:36px; flex-wrap:wrap; }
+  .btn-primary, .btn-ghost{
+    font-size:14px; font-family:'IBM Plex Mono',monospace; padding:15px 26px;
+    border-radius:2px; text-decoration:none; display:inline-block; transition:all .2s;
+  }
+  .btn-primary{ background:var(--ink); color:var(--white); }
+  .btn-primary:hover{ background:var(--vein-dark); }
+  .btn-ghost{ border:1px solid var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--ink); }
+
+  .bottle-figure{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    height:100%; min-height:460px;
+  }
+
+  /* stats strip */
+  .stats-strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--white);
+  }
+  .stats-strip .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr); text-align:left;
+  }
+  .stat{ padding:28px 24px; border-left:1px solid var(--line); }
+  .stat:first-child{ border-left:none; }
+  .stat .num{ font-family:'Fraunces', serif; font-size:32px; color:var(--vein-dark); }
+  .stat .lbl{ font-size:12px; color:var(--stone); margin-top:4px; font-family:'IBM Plex Mono',monospace; }
+  @media (max-width:760px){
+    .stats-strip .wrap{ grid-template-columns:1fr 1fr; }
+    .stat{ border-left:none; border-top:1px solid var(--line); }
+    .stat:nth-child(odd){ border-left:none; }
+  }
+
+  /* ORIGEN */
+  section{ padding:110px 0; }
+  .section-head{ max-width:600px; margin-bottom:56px; }
+  .section-head .eyebrow{ margin-bottom:16px; }
+  .section-head h2{ font-size:clamp(30px,4vw,44px); color:var(--ink); }
+  .section-head p{ margin-top:16px; color:var(--stone); font-size:16px; max-width:520px; }
+
+  .origen-grid{ display:grid; grid-template-columns:1fr 1fr; gap:64px; align-items:center; }
+  @media (max-width:860px){ .origen-grid{ grid-template-columns:1fr; gap:40px; } }
+  .origen-text p{ color:var(--stone); font-size:16px; margin-bottom:18px; max-width:460px; }
+  .origen-text p:last-child{ margin-bottom:0; }
+  .origen-text strong{ color:var(--ink); font-weight:600; }
+
+  /* CORE SAMPLE — signature element */
+  .core-wrap{ background:var(--ink); color:var(--white); }
+  .core-wrap .section-head p{ color:rgba(255,255,255,0.65); }
+  .core-wrap .eyebrow{ color:var(--glacier); }
+  .core-wrap .eyebrow::before{ background:var(--glacier); }
+  .core-wrap .section-head h2{ color:var(--white); }
+
+  .core-sample{
+    display:grid; grid-template-columns:120px 1fr; gap:0;
+    border:1px solid rgba(255,255,255,0.15); border-radius:2px; overflow:hidden;
+  }
+  .core-depth{
+    background:rgba(255,255,255,0.03); border-right:1px solid rgba(255,255,255,0.15);
+    display:flex; flex-direction:column;
+  }
+  .core-depth span{
+    flex:1; display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:rgba(255,255,255,0.4);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .core-depth span:last-child{ border-bottom:none; }
+
+  .strata{ display:flex; flex-direction:column; }
+  .layer{
+    padding:26px 32px; border-bottom:1px solid rgba(255,255,255,0.08);
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+    transition:background .25s;
+  }
+  .layer:last-child{ border-bottom:none; }
+  .layer:hover{ background:rgba(255,255,255,0.04); }
+  .layer .name{ font-family:'Fraunces', serif; font-size:19px; }
+  .layer .name small{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:11px;
+    color:rgba(255,255,255,0.45); margin-top:4px; text-transform:uppercase; letter-spacing:0.08em;
+  }
+  .layer .val{
+    font-family:'IBM Plex Mono',monospace; font-size:15px; color:var(--glacier);
+    white-space:nowrap;
+  }
+
+  /* PRODUCTOS */
+  .veta-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  @media (max-width:860px){ .veta-grid{ grid-template-columns:1fr; } }
+  .veta-card{ background:var(--bg); padding:44px 34px; position:relative; }
+  .veta-card .idx{
+    font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--vein-dark);
+    margin-bottom:20px;
+  }
+  .veta-card h3{ font-size:26px; margin-bottom:10px; }
+  .veta-card p{ color:var(--stone); font-size:14.5px; margin-bottom:24px; min-height:66px; }
+  .veta-card .price{ font-family:'IBM Plex Mono',monospace; font-size:14px; color:var(--ink); border-top:1px solid var(--line); padding-top:18px; }
+
+  /* SUSTENTABILIDAD */
+  .sust{ background:var(--glacier); }
+  .sust-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  @media (max-width:860px){ .sust-grid{ grid-template-columns:1fr; gap:36px; } }
+  .sust-list{ list-style:none; display:flex; flex-direction:column; gap:22px; }
+  .sust-list li{ display:flex; gap:16px; align-items:flex-start; }
+  .sust-list .dot{ width:8px; height:8px; border-radius:50%; background:var(--vein-dark); margin-top:8px; flex-shrink:0; }
+  .sust-list strong{ display:block; font-family:'Fraunces',serif; font-size:18px; font-weight:500; }
+  .sust-list span.desc{ color:var(--stone); font-size:14.5px; }
+
+  /* CONTACTO */
+  .contact-band{ background:var(--ink); color:var(--white); }
+  .contact-inner{ display:flex; justify-content:space-between; align-items:center; gap:40px; flex-wrap:wrap; }
+  .contact-inner h2{ color:var(--white); font-size:clamp(28px,4vw,42px); max-width:480px; }
+  form.newsletter{ display:flex; gap:12px; flex-wrap:wrap; }
+  form.newsletter input{
+    background:transparent; border:1px solid rgba(255,255,255,0.3); color:var(--white);
+    padding:14px 18px; font-family:'Inter',sans-serif; font-size:14px; border-radius:2px; min-width:240px;
+  }
+  form.newsletter input::placeholder{ color:rgba(255,255,255,0.5); }
+  form.newsletter button{
+    background:var(--vein); color:var(--white); border:none; padding:14px 22px;
+    font-family:'IBM Plex Mono',monospace; font-size:13px; border-radius:2px; cursor:pointer;
+    transition:background .2s;
+  }
+  form.newsletter button:hover{ background:var(--vein-dark); }
+
+  footer{ padding:36px 0; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--stone); }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">VETA<span>·</span></div>
+    <ul class="nav-links">
+      <li><a href="#origen">Origen</a></li>
+      <li><a href="#composicion">Composición</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#sustentabilidad">Sustentabilidad</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Distribuidores</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="contour" viewBox="0 0 1180 640" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M-20,500 C200,420 320,460 480,380 C620,310 700,340 860,260 C980,200 1080,220 1200,150" fill="none" stroke="#2E8C82" stroke-opacity="0.18" stroke-width="1.5"/>
+    <path d="M-20,540 C220,470 340,500 500,430 C640,370 720,390 880,320 C1000,270 1090,290 1200,220" fill="none" stroke="#2E8C82" stroke-opacity="0.22" stroke-width="1.5"/>
+    <path d="M-20,580 C240,520 360,540 520,480 C660,430 740,440 900,380 C1010,340 1090,350 1200,290" fill="none" stroke="#2E8C82" stroke-opacity="0.28" stroke-width="1.5"/>
+    <path d="M-20,620 C260,570 380,580 540,530 C680,490 760,490 920,440 C1020,410 1090,410 1200,360" fill="none" stroke="#2E8C82" stroke-opacity="0.35" stroke-width="1.5"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Manantial Los Cerros · 2.480 msnm</div>
+      <h1>Agua nacida<br>en la <em>piedra</em><br>andina.</h1>
+      <p class="lede">Filtrada durante 40 años a través de roca volcánica antes de llegar a la superficie. Sin intervención, sin agregados — así como sale de la montaña.</p>
+      <div class="hero-actions">
+        <a href="#composicion" class="btn-primary">Ver composición mineral</a>
+        <a href="#contacto" class="btn-ghost">Encontrar distribuidor</a>
+      </div>
+    </div>
+    <div class="bottle-figure">
+      <svg width="220" height="440" viewBox="0 0 220 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bottleGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#CFE6E3" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#EEF5F3" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#2E8C82" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <rect x="70" y="20" width="80" height="45" rx="6" fill="#16242B"/>
+        <path d="M75,65 L145,65 L160,110 L160,400 Q160,420 140,420 L80,420 Q60,420 60,400 L60,110 Z" fill="url(#bottleGrad)" stroke="#16242B" stroke-width="2"/>
+        <rect x="55" y="200" width="110" height="90" rx="2" fill="#16242B"/>
+        <text x="110" y="235" text-anchor="middle" fill="#EEF5F3" font-family="Fraunces, serif" font-size="24" font-weight="600">VETA</text>
+        <text x="110" y="255" text-anchor="middle" fill="#CFE6E3" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2">AGUA MINERAL NATURAL</text>
+        <line x1="70" y1="270" x2="150" y2="270" stroke="#2E8C82" stroke-width="1"/>
+        <text x="110" y="282" text-anchor="middle" fill="#CFE6E3" font-family="IBM Plex Mono, monospace" font-size="8">500 ML</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="stats-strip">
+  <div class="wrap">
+    <div class="stat"><div class="num">40</div><div class="lbl">AÑOS DE FILTRACIÓN NATURAL</div></div>
+    <div class="stat"><div class="num">2.480m</div><div class="lbl">ALTURA DE LA FUENTE</div></div>
+    <div class="stat"><div class="num">7.4</div><div class="lbl">PH PROMEDIO</div></div>
+    <div class="stat"><div class="num">0</div><div class="lbl">AGREGADOS</div></div>
+  </div>
+</div>
+
+<section id="origen">
+  <div class="wrap">
+    <div class="origen-grid">
+      <div class="reveal">
+        <div class="eyebrow">Origen</div>
+        <h2>Una veta, no una marca inventada.</h2>
+      </div>
+      <div></div>
+    </div>
+    <div class="origen-grid" style="margin-top:20px;">
+      <div class="origen-text reveal">
+        <p>En 1987, un estudio geológico de rutina en la cordillera detectó una <strong>veta de agua subterránea</strong> filtrándose entre capas de roca volcánica desde hacía siglos. No la creamos: la encontramos.</p>
+        <p>Cada capa de piedra que atraviesa suma minerales de forma natural — calcio, magnesio, bicarbonatos — sin que nadie los agregue después. El agua llega a superficie ya lista, y nosotros solo la embotellamos.</p>
+      </div>
+      <div class="reveal">
+        <svg width="100%" height="280" viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="280" fill="#CFE6E3" opacity="0.4"/>
+          <path d="M0,180 L90,90 L150,150 L220,60 L300,140 L370,80 L480,170 L480,280 L0,280 Z" fill="#2E8C82" opacity="0.5"/>
+          <path d="M0,210 L110,130 L180,180 L260,110 L340,175 L420,120 L480,200 L480,280 L0,280 Z" fill="#16242B" opacity="0.85"/>
+          <circle cx="220" cy="60" r="4" fill="#EEF5F3"/>
+          <text x="230" y="55" fill="#16242B" font-family="IBM Plex Mono, monospace" font-size="11">2.480 msnm</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="composicion" class="core-wrap">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Muestra de testigo · Pozo N.º 3</div>
+      <h2>Lo que hay realmente en el agua.</h2>
+      <p>Análisis de laboratorio independiente, actualizado cada trimestre. Cada capa representa un componente mineral disuelto de forma natural en la fuente.</p>
+    </div>
+    <div class="core-sample reveal">
+      <div class="core-depth">
+        <span>0m</span><span>—</span><span>—</span><span>—</span><span>—</span><span>40m</span>
+      </div>
+      <div class="strata">
+        <div class="layer">
+          <div class="name">Bicarbonato<small>HCO₃⁻</small></div>
+          <div class="val">312 mg/L</div>
+        </div>
+        <div class="layer">
+          <div class="name">Calcio<small>Ca²⁺</small></div>
+          <div class="val">48 mg/L</div>
+        </div>
+        <div class="layer">
+          <div class="name">Magnesio<small>Mg²⁺</small></div>
+          <div class="val">22 mg/L</div>
+        </div>
+        <div class="layer">
+          <div class="name">Sodio<small>Na⁺</small></div>
+          <div class="val">9 mg/L</div>
+        </div>
+        <div class="layer">
+          <div class="name">Sólidos disueltos totales<small>Residuo seco a 180°C</small></div>
+          <div class="val">402 mg/L</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Línea</div>
+      <h2>Tres vetas, un mismo pozo.</h2>
+      <p>Misma fuente, distintas formas de tomarla.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="veta-grid reveal">
+      <div class="veta-card">
+        <div class="idx">VETA 01</div>
+        <h3>Sin gas</h3>
+        <p>El agua tal como sale de la montaña. Botella de 500ml y 1,5L.</p>
+        <div class="price">Desde $890 ARS</div>
+      </div>
+      <div class="veta-card">
+        <div class="idx">VETA 02</div>
+        <h3>Con gas</h3>
+        <p>Carbonatación natural agregada en planta, sin químicos adicionales.</p>
+        <div class="price">Desde $980 ARS</div>
+      </div>
+      <div class="veta-card">
+        <div class="idx">VETA 03</div>
+        <h3>Pomelo &amp; menta</h3>
+        <p>Infusión de cáscara de pomelo y menta fresca, sin azúcar agregada.</p>
+        <div class="price">Desde $1.050 ARS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sustentabilidad" class="sust">
+  <div class="wrap">
+    <div class="sust-grid">
+      <div class="reveal">
+        <div class="eyebrow">Sustentabilidad</div>
+        <h2 style="margin-top:16px; margin-bottom:28px;">Una fuente no se explota dos veces.</h2>
+        <ul class="sust-list">
+          <li>
+            <span class="dot"></span>
+            <div><strong>Extracción medida</strong><span class="desc">Bombeamos menos del 3% del caudal natural anual de la veta, verificado por estudio geológico independiente.</span></div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div><strong>Botella 100% reciclada</strong><span class="desc">PET reciclado post-consumo desde 2023, sin excepciones en ninguna línea.</span></div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div><strong>Retorno de envase</strong><span class="desc">Programa de devolución en más de 200 puntos de venta en la región andina.</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <svg width="100%" height="320" viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="210" cy="160" r="140" fill="none" stroke="#16242B" stroke-width="1" opacity="0.15"/>
+          <circle cx="210" cy="160" r="100" fill="none" stroke="#16242B" stroke-width="1" opacity="0.25"/>
+          <circle cx="210" cy="160" r="60" fill="#2E8C82" opacity="0.85"/>
+          <text x="210" y="155" text-anchor="middle" fill="#EEF5F3" font-family="Fraunces, serif" font-size="30" font-weight="600">3%</text>
+          <text x="210" y="175" text-anchor="middle" fill="#EEF5F3" font-family="IBM Plex Mono, monospace" font-size="9">DEL CAUDAL ANUAL</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-band">
+  <div class="wrap contact-inner">
+    <h2>¿Querés vender VETA en tu comercio?</h2>
+    <form class="newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Listo, te contactamos ✓';">
+      <input type="email" placeholder="tu@comercio.com" required aria-label="Email de contacto">
+      <button type="submit">Ser distribuidor</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>VETA — Agua Mineral Natural © 2026</div>
+    <div id="contacto">Manantial Los Cerros, Cordillera de los Andes</div>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
